@@ -10,8 +10,9 @@ score:
 # ⚾️ Game Log – {{date:YYYY-MM-DD}}
 
 ## 🥎 Hitting
+<!-- One tally per outcome. 1B = singles only; hits are counted as 1B + 2B + 3B + HR. -->
 - PA::
-- H::
+- 1B::
 - 2B::
 - 3B::
 - HR::

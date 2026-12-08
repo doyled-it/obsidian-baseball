@@ -50,7 +50,7 @@ for (const season of seasonPages) {
 
   // Filter to games where player actually played
   const playedGames = seasonGames.where(p =>
-    (N(p.PA) > 0) || (N(p.H) > 0) || (N(p.PO) > 0) || (N(p.A) > 0) || (N(p.IP) > 0)
+    (N(p.PA) > 0) || ((N(p["1B"]) + N(p["2B"]) + N(p["3B"]) + N(p.HR)) > 0) || (N(p.PO) > 0) || (N(p.A) > 0) || (N(p.IP) > 0)
   );
 
   careerTotals.gamesPlayed += playedGames.length;
@@ -58,7 +58,7 @@ for (const season of seasonPages) {
   // Sum statistics from all games in this season
   for (const game of playedGames) {
     // Hitting
-    careerTotals.PA += N(game.PA); careerTotals.AB += Math.max(0, N(game.PA)-N(game.BB)-N(game.HBP)-N(game.SF)); careerTotals.FC += N(game.FC); careerTotals.H += N(game.H); careerTotals['2B'] += N(game['2B']);
+    careerTotals.PA += N(game.PA); careerTotals.AB += Math.max(0, N(game.PA)-N(game.BB)-N(game.HBP)-N(game.SF)); careerTotals.FC += N(game.FC); careerTotals.H += (N(game["1B"]) + N(game["2B"]) + N(game["3B"]) + N(game.HR)); careerTotals['2B'] += N(game['2B']);
     careerTotals['3B'] += N(game['3B']); careerTotals.HR += N(game.HR); careerTotals.RBI += N(game.RBI);
     careerTotals.R += N(game.R); careerTotals.BB += N(game.BB); careerTotals.K += N(game.K);
     careerTotals.HBP += N(game.HBP); careerTotals.SF += N(game.SF); careerTotals.SB += N(game.SB); careerTotals.CS += N(game.CS);
@@ -83,7 +83,7 @@ dv.paragraph(`**Seasons Played:** ${careerTotals.seasons} • **Games Played:** 
 // Career hitting totals
 dv.header(3, "🥎 Career Hitting");
 dv.table(
-  ["[PA](Glossary.md#pa)","[AB](Glossary.md#ab)"[H](Glossary.md#h)","[2B](Glossary.md#2b)","[3B](Glossary.md#3b)","[HR](Glossary.md#hr)","[RBI](Glossary.md#rbi)","[R](Glossary.md#r)","[BB](Glossary.md#bb)","[K](Glossary.md#k)","[HBP](Glossary.md#hbp)","[SF](Glossary.md#sf)","[FC](Glossary.md#fc)","[SB](Glossary.md#sb)","[CS](Glossary.md#cs)"],
+  ["[PA](Glossary.md#pa)","[AB](Glossary.md#ab)","[H](Glossary.md#h)","[2B](Glossary.md#2b)","[3B](Glossary.md#3b)","[HR](Glossary.md#hr)","[RBI](Glossary.md#rbi)","[R](Glossary.md#r)","[BB](Glossary.md#bb)","[K](Glossary.md#k)","[HBP](Glossary.md#hbp)","[SF](Glossary.md#sf)","[FC](Glossary.md#fc)","[SB](Glossary.md#sb)","[CS](Glossary.md#cs)"],
   [[careerTotals.PA, careerTotals.AB, careerTotals.H, careerTotals['2B'], careerTotals['3B'], careerTotals.HR, careerTotals.RBI, careerTotals.R, careerTotals.BB, careerTotals.K, careerTotals.HBP, careerTotals.SF, careerTotals.FC, careerTotals.SB, careerTotals.CS]]
 );
 
@@ -208,12 +208,12 @@ for (const season of seasonPages) {
   const gamesFolder = season.games_folder || 'games/';
   const seasonGames = dv.pages('"' + gamesFolder + '"').where(p => p.type === "baseball-stats");
   const playedGames = seasonGames.where(p =>
-    (N(p.PA) > 0) || (N(p.H) > 0) || (N(p.PO) > 0) || (N(p.A) > 0) || (N(p.IP) > 0)
+    (N(p.PA) > 0) || ((N(p["1B"]) + N(p["2B"]) + N(p["3B"]) + N(p.HR)) > 0) || (N(p.PO) > 0) || (N(p.A) > 0) || (N(p.IP) > 0)
   );
   careerTotals.gamesPlayed += playedGames.length;
 
   for (const game of playedGames) {
-    careerTotals.PA += N(game.PA); careerTotals.AB += Math.max(0, N(game.PA)-N(game.BB)-N(game.HBP)-N(game.SF)); careerTotals.FC += N(game.FC); careerTotals.H += N(game.H); careerTotals['2B'] += N(game['2B']);
+    careerTotals.PA += N(game.PA); careerTotals.AB += Math.max(0, N(game.PA)-N(game.BB)-N(game.HBP)-N(game.SF)); careerTotals.FC += N(game.FC); careerTotals.H += (N(game["1B"]) + N(game["2B"]) + N(game["3B"]) + N(game.HR)); careerTotals['2B'] += N(game['2B']);
     careerTotals['3B'] += N(game['3B']); careerTotals.HR += N(game.HR); careerTotals.RBI += N(game.RBI);
     careerTotals.R += N(game.R); careerTotals.BB += N(game.BB); careerTotals.K += N(game.K);
     careerTotals.HBP += N(game.HBP); careerTotals.SF += N(game.SF); careerTotals.SB += N(game.SB); careerTotals.CS += N(game.CS);
@@ -280,7 +280,7 @@ for (const season of seasonPages) {
   const gamesFolder = season.games_folder || 'games/';
   const seasonGames = dv.pages('"' + gamesFolder + '"').where(p => p.type === "baseball-stats");
   const playedGames = seasonGames.where(p =>
-    (N(p.PA) > 0) || (N(p.H) > 0) || (N(p.PO) > 0) || (N(p.A) > 0) || (N(p.IP) > 0)
+    (N(p.PA) > 0) || ((N(p["1B"]) + N(p["2B"]) + N(p["3B"]) + N(p.HR)) > 0) || (N(p.PO) > 0) || (N(p.A) > 0) || (N(p.IP) > 0)
   );
 
   // Calculate season totals for this season
@@ -288,7 +288,7 @@ for (const season of seasonPages) {
 
   for (const game of playedGames) {
     // Check single-game records
-    const gameHits = N(game.H);
+    const gameHits = (N(game["1B"]) + N(game["2B"]) + N(game["3B"]) + N(game.HR));
     const gameHRs = N(game.HR);
     const gameRBIs = N(game.RBI);
     const gameRuns = N(game.R);
@@ -307,7 +307,7 @@ for (const season of seasonPages) {
     if (gameSB > singleGameBests.stolenBases) singleGameBests.stolenBases = gameSB;
 
     // Accumulate season totals
-    seasonTotals.PA += N(game.PA); seasonTotals.AB += Math.max(0, N(game.PA)-N(game.BB)-N(game.HBP)-N(game.SF)); seasonTotals.FC += N(game.FC); seasonTotals.H += N(game.H); seasonTotals.HR += N(game.HR);
+    seasonTotals.PA += N(game.PA); seasonTotals.AB += Math.max(0, N(game.PA)-N(game.BB)-N(game.HBP)-N(game.SF)); seasonTotals.FC += N(game.FC); seasonTotals.H += (N(game["1B"]) + N(game["2B"]) + N(game["3B"]) + N(game.HR)); seasonTotals.HR += N(game.HR);
     seasonTotals.RBI += N(game.RBI); seasonTotals.BB += N(game.BB); seasonTotals.HBP += N(game.HBP);
     seasonTotals.SF += N(game.SF);
   }

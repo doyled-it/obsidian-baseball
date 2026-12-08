@@ -23,7 +23,7 @@ const cur = dv.current();
 const allPages = dv.pages('"' + cur.games_folder + '"').where(p => p.type === "baseball-stats");
 
 // Filter to only games where you actually played (have hitting stats)
-const pages = allPages.where(p => (Number(p.AB ?? 0) > 0) || (Number(p.H ?? 0) > 0));
+const pages = allPages.where(p => (Number(p.PA ?? 0) > 0) || ((Number(p["1B"] ?? 0) + Number(p["2B"] ?? 0) + Number(p["3B"] ?? 0) + Number(p.HR ?? 0)) > 0));
 
 // Helper to safely coerce numbers
 const N = (v) => Number(v ?? 0);
@@ -35,7 +35,7 @@ let totals = {
 };
 
 for (const p of pages) {
-  totals.AB += N(p.AB); totals.H += N(p.H); totals["2B"] += N(p["2B"]);
+  totals.AB += Math.max(0, N(p.PA) - N(p.BB) - N(p.HBP) - N(p.SF)); totals.H += (N(p["1B"]) + N(p["2B"]) + N(p["3B"]) + N(p.HR)); totals["2B"] += N(p["2B"]);
   totals["3B"] += N(p["3B"]); totals.HR += N(p.HR); totals.RBI += N(p.RBI);
   totals.R += N(p.R); totals.BB += N(p.BB); totals.K += N(p.K);
   totals.HBP += N(p.HBP); totals.SF += N(p.SF); totals.SB += N(p.SB); totals.CS += N(p.CS);
@@ -98,7 +98,7 @@ dv.paragraph(`**Pitches/PA:** ${totals.pitches_seen && obpDen ? (totals.pitches_
 const cur2 = dv.current();
 const allPages2 = dv.pages('"' + cur2.games_folder + '"').where(p => p.type === "baseball-stats");
 // Filter to games where you played (have hitting, fielding, or pitching stats)
-const pages2 = allPages2.where(p => (Number(p.AB ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
+const pages2 = allPages2.where(p => (Number(p.PA ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
 const N2 = (v) => Number(v ?? 0);
 let PO=0,A=0,E=0,TC=0,DP=0;
 for (const p of pages2){ PO+=N2(p.PO); A+=N2(p.A); E+=N2(p.E); TC+=N2(p.TC); DP+=N2(p.DP); }
@@ -120,7 +120,7 @@ dv.paragraph(`**Fielding %** ${fldpct.toFixed(3)} • **Range Factor** ${pages2.
 const cur3 = dv.current();
 const allPages3 = dv.pages('"' + cur3.games_folder + '"').where(p => p.type === "baseball-stats");
 // Filter to games where you played
-const pages3 = allPages3.where(p => (Number(p.AB ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
+const pages3 = allPages3.where(p => (Number(p.PA ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
 const N3 = (v) => Number(v ?? 0);
 let IP=0,H_p=0,R_p=0,ER=0,BB_p=0,K_p=0,HR_p=0,BF=0,PC=0;
 for (const p of pages3){ IP+=N3(p.IP); H_p+=N3(p.H_p); R_p+=N3(p.R_p); ER+=N3(p.ER); BB_p+=N3(p.BB_p); K_p+=N3(p.K_p); HR_p+=N3(p.HR_p); BF+=N3(p.BF); PC+=N3(p.PC); }
@@ -152,7 +152,7 @@ if (IP > 0) {
 const cur4 = dv.current();
 const allPages4 = dv.pages('"' + cur4.games_folder + '"').where(p => p.type === "baseball-stats");
 // Filter to games where you played
-const pages4 = allPages4.where(p => (Number(p.AB ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
+const pages4 = allPages4.where(p => (Number(p.PA ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
 const N4 = (v) => Number(v ?? 0);
 
 // Find signature games
@@ -161,11 +161,11 @@ let gameRatings = [];
 let monthlyStats = {};
 
 for (const p of pages4) {
-  const hits = N4(p.H);
+  const hits = (N4(p["1B"]) + N4(p["2B"]) + N4(p["3B"]) + N4(p.HR));
   const hrs = N4(p.HR);
   const rbis = N4(p.RBI);
   const rating = N4(p.game_rating);
-  const ab = N4(p.AB);
+  const ab = Math.max(0, N4(p.PA) - N4(p.BB) - N4(p.HBP) - N4(p.SF));
 
   // Signature game criteria
   let reasons = [];
@@ -255,7 +255,7 @@ let gamesPlayed = 0; // Only count games where you actually played
 
 for (const p of pages5) {
   // Only count if you played (have at least some stats)
-  const playedInGame = (Number(p.AB ?? 0) > 0) || (Number(p.IP ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0);
+  const playedInGame = (Number(p.PA ?? 0) > 0) || (Number(p.IP ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0);
 
   if (playedInGame) {
     gamesPlayed++;
@@ -279,8 +279,8 @@ dv.paragraph(`**Team Record:** ${teamWins}-${totalGames - teamWins} (${teamWinPc
 // Goals tracking (you can customize these)
 let seasonAB = 0, seasonH = 0, seasonHR = 0;
 for (const p of pages5) {
-  seasonAB += Number(p.AB ?? 0);
-  seasonH += Number(p.H ?? 0);
+  seasonAB += Math.max(0, Number(p.PA ?? 0) - Number(p.BB ?? 0) - Number(p.HBP ?? 0) - Number(p.SF ?? 0));
+  seasonH += (Number(p["1B"] ?? 0) + Number(p["2B"] ?? 0) + Number(p["3B"] ?? 0) + Number(p.HR ?? 0));
   seasonHR += Number(p.HR ?? 0);
 }
 const currentAvg = seasonAB ? (seasonH / seasonAB) : 0;

@@ -84,6 +84,19 @@ function parseGameFile(content) {
   return game;
 }
 
+// Hits are not recorded directly: a game log tallies each outcome once (1B,
+// 2B, 3B, HR) and H is derived here, the same way AB is derived from PA. This
+// keeps a double from being counted in 2B but forgotten in H.
+function deriveHits(game, file) {
+  const h = game.hitting;
+  if (!('1B' in h) && 'H' in h) {
+    // A log written from the old template, where H meant singles in practice.
+    console.warn(`⚠️  ${file}: has "H::" but no "1B::"; treating H as singles. Rename it to 1B.`);
+    h['1B'] = h.H;
+  }
+  h.H = String(parseNum(h['1B']) + parseNum(h['2B']) + parseNum(h['3B']) + parseNum(h.HR));
+}
+
 // Check if a player actually played in this game
 function didPlay(game) {
   const PA = parseNum(game.hitting.PA);
@@ -112,6 +125,7 @@ function processSeasonGames(gamesFolder) {
     const filePath = path.join(gamesFolder, file);
     const content = fs.readFileSync(filePath, 'utf8');
     const gameData = parseGameFile(content);
+    deriveHits(gameData, path.join(gamesFolder, file));
 
     // Add file metadata
     gameData.file = file;
@@ -130,7 +144,7 @@ function calculateStats(games) {
 
   const stats = {
     hitting: {
-      PA: 0, H: 0, '2B': 0, '3B': 0, HR: 0, RBI: 0, R: 0,
+      PA: 0, H: 0, '1B': 0, '2B': 0, '3B': 0, HR: 0, RBI: 0, R: 0,
       BB: 0, K: 0, HBP: 0, SF: 0, FC: 0, SB: 0, CS: 0,
       RISP: 0, RISP_H: 0, hard_contact: 0, pitches_seen: 0
     },
@@ -185,6 +199,7 @@ function calculateStats(games) {
         PA: parseNum(game.hitting.PA),
         AB: Math.max(0, parseNum(game.hitting.PA) - parseNum(game.hitting.BB) - parseNum(game.hitting.HBP) - parseNum(game.hitting.SF)),
         H: parseNum(game.hitting.H),
+        '1B': parseNum(game.hitting['1B']),
         '2B': parseNum(game.hitting['2B']),
         '3B': parseNum(game.hitting['3B']),
         HR: parseNum(game.hitting.HR),
