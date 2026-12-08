@@ -21,7 +21,10 @@ Fielder's Choice. A batted ball where a fielder retires a different runner inste
 **At Bats** - The number of official at-bats, which includes hits, strikeouts, and fielding outs. Does not include walks, hit-by-pitch, sacrifice flies, or sacrifice bunts.
 
 #### H
-**Hits** - A batted ball that allows the batter to reach base safely without the benefit of an error or fielder's choice.
+**Hits** - A batted ball that allows the batter to reach base safely without the benefit of an error or fielder's choice. Not entered in game logs; calculated as 1B + 2B + 3B + HR.
+
+#### 1B
+**Singles** - A hit that allows the batter to safely reach first base. Entered in each game log (each hit is tallied once, under its type).
 
 #### 2B
 **Doubles** - A hit that allows the batter to safely reach second base. Also called a "two-bagger."

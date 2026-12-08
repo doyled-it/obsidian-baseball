@@ -44,9 +44,9 @@ This Obsidian vault tracks personal baseball statistics with automatic aggregati
 
 | Acronym | Full Name | Description |
 |---------|-----------|-------------|
-| **AB** | At Bats | Official plate appearances (excludes walks, HBP, sacrifices) |
-| **H** | Hits | Times reaching base safely via hit |
-| **1B** | Singles | One-base hits (calculated: H - 2B - 3B - HR) |
+| **AB** | At Bats | Official plate appearances (excludes walks, HBP, sacrifices). Calculated: PA - BB - HBP - SF |
+| **H** | Hits | Times reaching base safely via hit. Calculated: 1B + 2B + 3B + HR (not entered directly) |
+| **1B** | Singles | One-base hits. Entered in each game log |
 | **2B** | Doubles | Two-base hits |
 | **3B** | Triples | Three-base hits |
 | **HR** | Home Runs | Four-base hits |

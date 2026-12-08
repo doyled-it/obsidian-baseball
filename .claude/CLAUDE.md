@@ -62,7 +62,9 @@ games_folder: games/YYYY/season
 
 ### Key Statistical Fields
 
-**Standard Hitting:** AB, H, 2B, 3B, HR, RBI, R, BB, K, HBP, SF, SB, CS
+**Standard Hitting (entered):** PA, 1B, 2B, 3B, HR, RBI, R, BB, K, HBP, SF, FC, SB, CS
+
+**Derived, never entered:** AB = PA - BB - HBP - SF; H = 1B + 2B + 3B + HR. Every hit is tallied exactly once, under its type. Game logs have no `H::` field (process-stats.js warns and treats a legacy `H::` as singles).
 
 **Advanced Hitting Metrics:**
 - `RISP`: At-bats with runners in scoring position (2nd/3rd base)
@@ -85,13 +87,14 @@ games_folder: games/YYYY/season
 
 #### 1. Smart Game Filtering
 All statistical calculations use intelligent filtering to distinguish between:
-- **Games played in**: Has AB > 0 OR H > 0 OR PO > 0 OR A > 0 OR IP > 0
+- **Games played in**: Has PA > 0 OR any hits OR PO > 0 OR A > 0 OR IP > 0
 - **Team games**: All games regardless of participation
 
 **Filter Pattern:**
 ```javascript
 const allPages = dv.pages('"' + folder + '"').where(p => p.type === "baseball-stats");
-const playedGames = allPages.where(p => (Number(p.AB ?? 0) > 0) || (Number(p.H ?? 0) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
+const hits = (p) => Number(p["1B"] ?? 0) + Number(p["2B"] ?? 0) + Number(p["3B"] ?? 0) + Number(p.HR ?? 0);
+const playedGames = allPages.where(p => (Number(p.PA ?? 0) > 0) || (hits(p) > 0) || (Number(p.PO ?? 0) > 0) || (Number(p.A ?? 0) > 0) || (Number(p.IP ?? 0) > 0));
 ```
 
 #### 2. Home/Away Game Detection
