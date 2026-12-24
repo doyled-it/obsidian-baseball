@@ -396,12 +396,6 @@ function main() {
   const outputPath = path.join(__dirname, 'stats-data.json');
   fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
   console.log(`✅ Stats data written to: ${outputPath}\n`);
-
-  // Also write as JavaScript module for direct inclusion
-  const jsOutputPath = path.join(__dirname, 'stats-data.js');
-  const jsContent = `// Baseball Stats Data\n// Auto-generated on ${new Date().toLocaleString()}\n\nconst statsData = ${JSON.stringify(output, null, 2)};\n`;
-  fs.writeFileSync(jsOutputPath, jsContent);
-  console.log(`✅ JavaScript data written to: ${jsOutputPath}\n`);
 }
 
 // Run if called directly
