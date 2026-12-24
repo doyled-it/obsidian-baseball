@@ -2,34 +2,23 @@
 
 This Obsidian vault tracks personal baseball statistics with automatic aggregation and professional web-based analytics.
 
-## 🌐 Live Stats
+## How It Works
 
-**View your stats online:** https://doyled-it.github.io/obsidian-baseball/
-
-Your baseball statistics are automatically published to GitHub Pages whenever you push changes!
-
-## 🚀 How It Works
-
-1. **Track Games**: Add markdown files to `games/YYYY/season/` with your stats
-2. **Auto-Process**: GitHub Actions automatically processes stats from your markdown files
-3. **Auto-Deploy**: Stats page updates automatically on every push to main branch
+1. **Track Games**: Add markdown files to `games/YYYY/season/` with your stats.
+2. **Process**: `process-stats.js` reads those notes and writes `stats-data.json`.
+3. **Publish**: The stats page that used to be built from this repo has been retired. The doyled-it.com site fetches this repo daily, runs `process-stats.js` and reads `stats-data.json` for its baseball card.
 
 ## 📁 Key Files
 
-- **`index.html`, `styles.css`, `app.js`**: Beautiful stats page (GitHub Pages site)
-- **`process-stats.js`**: Processes Obsidian notes into JSON data
+- **`process-stats.js`**: Processes Obsidian notes into JSON data. The doyled-it.com site depends on it and on the `games/` layout.
 - **`games/`**: Individual game markdown files with stats
 - **`seasons/`**: Season summary cards (Obsidian Dataview)
 
 ## 🛠 Local Development
 
 ```bash
-# Process stats locally
+# Process stats locally (writes stats-data.json)
 npm run process
-
-# View site locally
-npm run serve
-# Then open http://localhost:8000
 ```
 
 ---

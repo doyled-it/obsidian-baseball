@@ -4,8 +4,7 @@
   "description": "Michael Doyle Baseball Statistics - Personal performance analytics and tracking",
   "scripts": {
     "process": "node process-stats.js",
-    "test": "node process-stats.js && echo 'Stats processed successfully!'",
-    "serve": "python3 -m http.server 8000"
+    "test": "node process-stats.js && echo 'Stats processed successfully!'"
   },
   "repository": {
     "type": "git",
